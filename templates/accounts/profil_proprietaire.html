@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}LocaHome • Profil propriétaire{% endblock %}
+{% block title %}INZO • Profil propriétaire{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -99,7 +99,7 @@
             </div>
             <div class="text-muted d-flex flex-wrap gap-3">
               {% if proprietaire.is_premium %}
-              <span><i class="bi bi-building me-1"></i>LocaHome Premium</span>
+              <span><i class="bi bi-building me-1"></i>INZO Premium</span>
               {% endif %}
               {% if proprietaire.zone_principale %}
               <span><i class="bi bi-geo-alt me-1"></i>{{ proprietaire.zone_principale }}</span>

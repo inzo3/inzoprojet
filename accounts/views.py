@@ -46,7 +46,7 @@ def _send_verification_email(request, user):
     )
     email_context = {'user': user, 'verification_url': verification_url}
     send_mail(
-        subject='Confirmez votre adresse e-mail — LocaHome',
+        subject='Confirmez votre adresse e-mail — INZO',
         message=render_to_string('registration/email_verification.txt', email_context),
         from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[user.email],

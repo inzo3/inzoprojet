@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}LocaHome • Confirmation d'e-mail{% endblock %}
+{% block title %}INZO • Confirmation d'e-mail{% endblock %}
 
 {% block content %}
 <section class="container py-5">
@@ -10,7 +10,7 @@
         {% if valid_token %}
           <div class="text-primary mb-3"><i class="bi bi-patch-check display-4" aria-hidden="true"></i></div>
           <h1 class="h3 fw-bold">Confirmez votre adresse</h1>
-          <p class="text-body-secondary">Appuyez sur le bouton pour activer votre compte LocaHome.</p>
+          <p class="text-body-secondary">Appuyez sur le bouton pour activer votre compte INZO.</p>
           <form method="post">
             {% csrf_token %}
             <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">Confirmer mon adresse e-mail</button>

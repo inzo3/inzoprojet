@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}LocaHome • Trouvez votre maison de rêve{% endblock %}
+{% block title %}INZO • Trouvez votre maison de rêve{% endblock %}
 
 {% block content %}
 <section class="hero-section py-5">
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-6 text-lg-start text-center">
-        <span class="badge bg-success-subtle text-success fs-6 mb-3">LocaHome • Votre recherche de logement</span>
+        <span class="badge bg-success-subtle text-success fs-6 mb-3">INZO • Votre recherche de logement</span>
         <h1 class="display-5 fw-bold mb-3">
           Trouvez votre maison de rêve en quelques clics
         </h1>
@@ -144,54 +144,7 @@
     <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
       {% for annonce in annonces_featured %}
       <div class="col">
-        <div class="card announcement-card border-0 shadow-sm card-hover">
-          {% if annonce.is_premium %}
-          <span class="premium-badge">Premium</span>
-          {% endif %}
-          {% if annonce.homepage_images %}
-          <img
-            src="{{ annonce.homepage_images.0.image.url }}"
-            class="card-img-top"
-            alt="{{ annonce.titre }}"
-          />
-          {% else %}
-          <img
-            src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=800&q=80"
-            class="card-img-top"
-            alt="{{ annonce.titre }}"
-          />
-          {% endif %}
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-primary-subtle text-primary">{{ annonce.prix }} FCFA / mois</span>
-              {% if user.is_authenticated %}
-                <form method="post" action="{% if annonce.is_favori %}{% url 'messagerie:retirer_favori' annonce_id=annonce.pk %}{% else %}{% url 'messagerie:ajouter_favori' annonce_id=annonce.pk %}{% endif %}">
-                  {% csrf_token %}
-                  <input type="hidden" name="next" value="{{ request.get_full_path }}" />
-                  <button type="submit" class="btn btn-sm {% if annonce.is_favori %}btn-danger{% else %}btn-outline-danger{% endif %} rounded-circle" aria-label="{% if annonce.is_favori %}Retirer des favoris{% else %}Ajouter aux favoris{% endif %}" title="{% if annonce.is_favori %}Retirer des favoris{% else %}Ajouter aux favoris{% endif %}">
-                    <i class="bi {% if annonce.is_favori %}bi-heart-fill{% else %}bi-heart{% endif %}" aria-hidden="true"></i>
-                  </button>
-                </form>
-              {% else %}
-                <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-sm btn-outline-danger rounded-circle" aria-label="Connectez-vous pour ajouter aux favoris" title="Connectez-vous pour ajouter aux favoris">
-                  <i class="bi bi-heart" aria-hidden="true"></i>
-                </a>
-              {% endif %}
-            </div>
-            <h5 class="card-title">{{ annonce.titre }}</h5>
-            <p class="text-muted mb-3">
-              <i class="bi bi-geo-alt"></i> {{ annonce.ville }}
-            </p>
-            <div class="d-flex gap-3 text-muted small">
-              <span><i class="bi bi-house-door"></i> {{ annonce.nombre_chambres }} ch</span>
-              <span><i class="bi bi-droplet"></i> {{ annonce.nombre_salles_bain }} sdb</span>
-              <span><i class="bi bi-aspect-ratio"></i> {{ annonce.superficie }} m²</span>
-            </div>
-          </div>
-          <div class="card-footer bg-transparent border-0">
-            <a href="{% url 'annonces:annonce_detail' pk=annonce.pk %}" class="btn btn-outline-primary w-100">Voir détails</a>
-          </div>
-        </div>
+        {% include 'annonces/_card_featured.html' with annonce=annonce %}
       </div>
       {% endfor %}
     </div>

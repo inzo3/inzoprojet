@@ -1,0 +1,47 @@
+{% load static %}
+{% comment %}
+  Composant carte annonce simple (maisons, studios, villas, appartements, meublés).
+  Variable de contexte requise : annonce (avec homepage_images préchargé).
+  Badge et label déduits automatiquement du type_bien et is_meuble.
+{% endcomment %}
+<div class="card border-0 shadow-sm card-hover h-100 lh-equal-card">
+  <div class="position-relative">
+    {% if annonce.homepage_images %}
+    <img
+      src="{{ annonce.homepage_images.0.image.url }}"
+      class="card-img-top property-thumb"
+      alt="{{ annonce.titre }}"
+      loading="lazy"
+    />
+    {% else %}
+    <img
+      src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80"
+      class="card-img-top property-thumb"
+      alt="{{ annonce.titre }}"
+      loading="lazy"
+    />
+    {% endif %}
+    <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+  </div>
+  <div class="card-body">
+    {% if annonce.is_meuble and annonce.type_bien != 'studio' %}
+    <span class="badge bg-success-subtle text-success mb-2">Meublé</span>
+    {% elif annonce.type_bien == 'studio' %}
+    <span class="badge bg-warning-subtle text-warning mb-2">Studio</span>
+    {% else %}
+    <span class="badge bg-primary-subtle text-primary mb-2">{{ annonce.get_type_bien_display }}</span>
+    {% endif %}
+    <h5 class="card-title mb-2 lh-card-title">{{ annonce.titre }}</h5>
+    <p class="text-muted small mb-4 lh-card-meta">
+      <i class="bi bi-geo-alt"></i> {{ annonce.ville }}
+      {% if annonce.type_bien == 'studio' %}
+       &bull; 1 pièce
+      {% else %}
+       &bull; {{ annonce.nombre_chambres }} ch &bull; {{ annonce.nombre_salles_bain }} sdb
+      {% endif %}
+    </p>
+    <div class="d-grid lh-card-actions">
+      <a href="{% url 'annonces:annonce_detail' pk=annonce.pk %}" class="btn btn-outline-primary">Voir détails</a>
+    </div>
+  </div>
+</div>
