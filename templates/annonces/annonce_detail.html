@@ -59,6 +59,19 @@
     box-shadow: 0 12px 35px rgba(245, 158, 11, 0.4);
   }
 
+  .address-pin {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.75rem;
+    height: 2.75rem;
+    font-size: 1.25rem;
+  }
+
+  .address-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .map-panel {
     position: relative;
     overflow: hidden;
@@ -211,38 +224,43 @@
         <div class="py-4 border-bottom">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h4 class="fw-semibold mb-0">Localisation</h4>
-            <span class="badge text-bg-warning text-dark">Localisation approximative (rayon 500 m)</span>
+            {% if not contact_debloque %}
+            <span class="badge text-bg-warning text-dark">Localisation approximative</span>
+            {% endif %}
           </div>
-          <div class="map-panel rounded-4 overflow-hidden">
-            {% if contact_debloque and annonce.latitude is not None and annonce.longitude is not None %}
-            <div
-              id="listing-map"
-              class="listing-map"
-              data-latitude="{{ annonce.latitude|unlocalize }}"
-              data-longitude="{{ annonce.longitude|unlocalize }}"
-              aria-label="Carte de localisation exacte">
-            </div>
-            {% elif contact_debloque %}
-            <div class="map-placeholder text-center p-4">
-              <div>
-                <i class="bi bi-map fs-1 text-primary d-block mb-3"></i>
-                <p class="fw-semibold mb-1">La carte détaillée est indisponible.</p>
-                <p class="text-muted mb-0">Le propriétaire n’a pas renseigné de coordonnées.</p>
+          {% if contact_debloque %}
+          <div class="border rounded-4 overflow-hidden bg-body">
+            <div class="d-flex align-items-start gap-3 p-3 p-sm-4">
+              <span class="address-pin rounded-circle bg-primary-subtle text-primary-emphasis" aria-hidden="true">
+                <i class="bi bi-geo-alt-fill"></i>
+              </span>
+              <div class="address-copy">
+                <h5 class="small text-body-secondary mb-1">Adresse détaillée</h5>
+                <p class="fs-5 fw-semibold lh-sm mb-1">{{ annonce.adresse|default:"Adresse non renseignée"|linebreaksbr }}</p>
+                <p class="small text-body-secondary mb-0">{{ annonce.quartier }}{% if annonce.quartier and annonce.ville %} · {% endif %}{{ annonce.ville }}</p>
               </div>
             </div>
-            {% else %}
+            {% if annonce.latitude is not None and annonce.longitude is not None %}
+            <div id="listing-map" class="listing-map border-top"
+                 data-latitude="{{ annonce.latitude|unlocalize }}"
+                 data-longitude="{{ annonce.longitude|unlocalize }}"
+                 aria-label="Carte de localisation exacte"></div>
+            {% endif %}
+          </div>
+          {% else %}
+          <div class="map-panel rounded-4 overflow-hidden">
             <div class="map-placeholder text-center p-4">
               <div>
                 <i class="bi bi-geo-alt fs-1 text-primary d-block mb-3"></i>
                 <p class="fw-semibold mb-1">Zone approximative : {{ annonce.ville }}</p>
-                <p class="text-muted mb-3">Débloquez le contact pour consulter la carte détaillée.</p>
+                <p class="text-muted mb-3">Débloquez le contact pour consulter l’adresse détaillée.</p>
                 <a href="{% url 'paiements:paiement' annonce_id=annonce.pk %}" class="btn btn-primary rounded-pill px-4">
                   Voir l'adresse exacte - 1000 FCFA
                 </a>
               </div>
             </div>
-            {% endif %}
           </div>
+          {% endif %}
         </div>
 
         {% if annonces_similaires %}
