@@ -335,12 +335,12 @@
               </div>
               {% else %}
               <a href="{% url 'paiements:paiement' annonce_id=annonce.pk %}" class="btn btn-primary w-100 btn-lg rounded-pill mb-3">
-                <i class="bi bi-credit-card me-2"></i> Débloquer le contact - 1000 FCFA
+                <i class="bi bi-credit-card me-2"></i> Débloquer le contact et la messagerie · 1 000 FCFA
               </a>
               {% endif %}
               <div class="d-grid gap-2 mb-4">
                 {% if annonce.statut == 'active' %}
-                {% if not user.is_authenticated or annonce.proprietaire.user_id != user.pk %}
+                {% if contact_debloque and annonce.proprietaire.user_id != user.pk %}
                 <a href="{% url 'messagerie:envoyer_message' annonce_id=annonce.pk %}" class="btn btn-outline-primary rounded-pill">
                   <i class="bi bi-chat-dots me-2"></i> Envoyer un message
                 </a>

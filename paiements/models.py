@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 from django.contrib.auth import get_user_model
 from annonces.models import Annonce
 
@@ -47,6 +48,13 @@ class ContactDebloque(models.Model):
     date_expiration = models.DateTimeField()
     est_actif = models.BooleanField(default=True)
     
+    @classmethod
+    def acces_valide(cls, user, annonce_id):
+        return cls.objects.filter(
+            user=user, annonce_id=annonce_id, est_actif=True,
+            paiement__statut='valide', date_expiration__gt=timezone.now(),
+        )
+
     class Meta:
         verbose_name = "Contact débloqué"
         verbose_name_plural = "Contacts débloqués"

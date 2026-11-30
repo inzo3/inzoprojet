@@ -7,6 +7,7 @@ from django.db.models import OuterRef, Q, Subquery
 from django.db.models.functions import Coalesce
 from django.utils.http import url_has_allowed_host_and_scheme
 from annonces.models import Annonce
+from paiements.models import ContactDebloque
 from .models import Message, Favori
 from .forms import MessageForm
 
@@ -56,6 +57,13 @@ def detail_message(request, pk):
     ).order_by('date_envoi', 'pk')
     thread.filter(destinataire=request.user, lu=False).update(lu=True)
     other_user_id = root.destinataire_id if request.user.pk == root.expediteur_id else root.expediteur_id
+    peut_repondre = root.annonce_id is not None and (
+        root.annonce.proprietaire.user_id == request.user.pk
+        or ContactDebloque.acces_valide(request.user, root.annonce_id).exists()
+    )
+    if request.method == 'POST' and not peut_repondre:
+        messages.info(request, 'Un accès valide à cette annonce est nécessaire pour répondre.')
+        return redirect('messagerie:detail_message', pk=root.pk)
     form = MessageForm(request.POST or None, initial={'sujet': root.sujet})
     if request.method == 'POST' and form.is_valid():
         reply = form.save(commit=False)
@@ -70,6 +78,7 @@ def detail_message(request, pk):
     return render(request, 'messagerie/detail_message.html', {
         'message': root,
         'thread': thread,
+        'peut_repondre': peut_repondre,
         'form': form,
         'other_user': root.destinataire if request.user.pk == root.expediteur_id else root.expediteur,
     })
@@ -142,6 +151,9 @@ def envoyer_message(request, annonce_id):
     if annonce.proprietaire.user_id == request.user.pk:
         messages.info(request, 'Vous ne pouvez pas envoyer un message à propos de votre propre annonce.')
         return redirect('annonces:annonce_detail', pk=annonce_id)
+
+    if not ContactDebloque.acces_valide(request.user, annonce_id).exists():
+        return redirect('paiements:paiement', annonce_id=annonce_id)
 
     form = MessageForm(request.POST or None, initial={
         'sujet': f'Demande pour {annonce.titre}',

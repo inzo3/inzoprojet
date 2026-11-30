@@ -139,17 +139,11 @@ def annonce_detail_view(request, pk):
         is_favori = Favori.objects.filter(user=request.user, annonce=annonce).exists()
 
     # Vérifier si le contact est débloqué pour cet utilisateur (photo et infos visibles)
-    from django.utils import timezone
     from paiements.models import ContactDebloque
     contact_debloque = False
     contact_debloque_expiration = None
     if request.user.is_authenticated:
-        cd = ContactDebloque.objects.filter(
-            user=request.user,
-            annonce=annonce,
-            est_actif=True,
-            date_expiration__gt=timezone.now(),
-        ).first()
+        cd = ContactDebloque.acces_valide(request.user, annonce.pk).first()
         if cd:
             contact_debloque = True
             contact_debloque_expiration = cd.date_expiration
