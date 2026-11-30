@@ -19,7 +19,6 @@ from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.conf import settings
 from django.utils import timezone
-from datetime import timedelta
 from smtplib import SMTPException
 import hashlib
 from .models import User, Proprietaire, Locataire
@@ -328,12 +327,6 @@ def profil_proprietaire_view(request):
     latest_listing = proprietaire.annonces.order_by('-created_at').first()
     annonces_actives = proprietaire.annonces.filter(statut='active').count()
     total_vues = proprietaire.annonces.aggregate(total=Sum('nombre_vues'))['total'] or 0
-    from paiements.models import Paiement
-    revenus_30j = Paiement.objects.filter(
-        annonce__proprietaire=proprietaire,
-        statut='valide',
-        date_paiement__gte=timezone.now() - timedelta(days=30),
-    ).aggregate(total=Sum('montant'))['total'] or 0
     from messagerie.models import Message
     messages_recus = Message.objects.filter(destinataire=request.user).select_related(
         'expediteur', 'annonce'
@@ -343,7 +336,6 @@ def profil_proprietaire_view(request):
         'proprietaire': proprietaire,
         'annonces_actives': annonces_actives,
         'total_vues': total_vues,
-        'revenus_30j': revenus_30j,
         'annonces_proprietaire': annonces_proprietaire,
         'latest_listing': latest_listing,
         'statut_filtre': statut,
