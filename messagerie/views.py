@@ -3,7 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.views.decorators.http import require_http_methods, require_POST
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import OuterRef, Q, Subquery
+from django.db.models.functions import Coalesce
 from django.utils.http import url_has_allowed_host_and_scheme
 from annonces.models import Annonce
 from .models import Message, Favori
@@ -12,18 +13,28 @@ from .forms import MessageForm
 
 @login_required
 def messages_recus(request):
-    """Boîte de réception paginée du propriétaire connecté."""
-    if request.user.role != 'proprietaire':
-        messages.error(request, 'Cette boîte de réception est réservée aux propriétaires.')
-        return redirect('accounts:profil_locataire')
-    inbox = Message.objects.filter(destinataire=request.user).select_related(
-        'expediteur', 'annonce'
-    ).order_by('-date_envoi', '-pk')
+    user = request.user
+    received = Message.objects.filter(destinataire=user)
+    if user.role == 'locataire':
+        # Une seule entrée par conversation, même après plusieurs réponses.
+        latest = Message.objects.filter(
+            Q(pk=OuterRef('thread_id')) | Q(reponse_a_id=OuterRef('thread_id'))
+        ).order_by('-date_envoi', '-pk')
+        inbox = Message.objects.filter(
+            Q(expediteur=user) | Q(destinataire=user)
+        ).annotate(thread_id=Coalesce('reponse_a_id', 'pk')).filter(
+            pk=Subquery(latest.values('pk')[:1])
+        )
+    elif user.role == 'proprietaire':
+        inbox = received
+    else:
+        return redirect('accounts:google_profile')
+    inbox = inbox.select_related('expediteur', 'destinataire', 'annonce').order_by('-date_envoi', '-pk')
     paginator = Paginator(inbox, 10)
     page = paginator.get_page(request.GET.get('page'))
     return render(request, 'messagerie/messages_recus.html', {
         'page_obj': page,
-        'unread_count': inbox.filter(lu=False).count(),
+        'unread_count': received.filter(lu=False).count(),
     })
 
 
@@ -40,13 +51,10 @@ def detail_message(request, pk):
         from django.http import Http404
         raise Http404
 
-    if message.destinataire_id == request.user.pk and not message.lu:
-        message.lu = True
-        message.save(update_fields=['lu'])
-
     thread = Message.objects.filter(Q(pk=root.pk) | Q(reponse_a=root)).select_related(
         'expediteur', 'destinataire'
     ).order_by('date_envoi', 'pk')
+    thread.filter(destinataire=request.user, lu=False).update(lu=True)
     other_user_id = root.destinataire_id if request.user.pk == root.expediteur_id else root.expediteur_id
     form = MessageForm(request.POST or None, initial={'sujet': root.sujet})
     if request.method == 'POST' and form.is_valid():

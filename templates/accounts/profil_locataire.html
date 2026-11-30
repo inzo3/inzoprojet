@@ -154,11 +154,11 @@
             <i class="bi bi-chat-dots"></i>
           </span>
           <div>
-            <div class="text-muted">Messages</div>
+            <div class="text-muted">Messages reçus</div>
             <div class="fw-bold fs-4">{{ messages_count|default:0 }}</div>
           </div>
         </div>
-        <div class="text-muted small mt-3">Messages reçus dans votre boîte.</div>
+        <div class="text-muted small mt-3"><a class="stretched-link" href="{% url 'messagerie:messages_recus' %}">Ouvrir mes conversations</a></div>
       </div>
     </div>
   </section>

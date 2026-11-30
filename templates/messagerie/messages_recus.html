@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 
-{% block title %}INZO • Messages reçus{% endblock %}
+{% block title %}INZO • {% if user.role == 'locataire' %}Mes conversations{% else %}Messages reçus{% endif %}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
   <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
     <div>
-      <h1 class="h2 fw-bold mb-1">Messages reçus</h1>
-      <p class="text-body-secondary mb-0">Les demandes envoyées au sujet de vos annonces.</p>
+      <h1 class="h2 fw-bold mb-1">{% if user.role == 'locataire' %}Mes conversations{% else %}Messages reçus{% endif %}</h1>
+      <p class="text-body-secondary mb-0">{% if user.role == 'locataire' %}Vos échanges avec les propriétaires.{% else %}Les demandes envoyées au sujet de vos annonces.{% endif %}</p>
     </div>
     <span class="badge rounded-pill text-bg-primary fs-6">{{ unread_count }} non lu{{ unread_count|pluralize:"s" }}</span>
   </div>
@@ -17,12 +17,12 @@
     <div class="list-group list-group-flush rounded-4">
       {% for msg in page_obj %}
       <a href="{% url 'messagerie:detail_message' pk=msg.pk %}"
-         class="list-group-item list-group-item-action p-3 p-md-4 {% if not msg.lu %}bg-primary-subtle{% endif %}">
+         class="list-group-item list-group-item-action p-3 p-md-4 {% if not msg.lu and msg.destinataire_id == user.pk %}bg-primary-subtle{% endif %}">
         <div class="d-flex justify-content-between align-items-start gap-3">
           <div class="min-w-0">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-              <h2 class="h6 fw-semibold mb-0">{{ msg.expediteur.get_full_name|default:msg.expediteur.username }}</h2>
-              {% if not msg.lu %}<span class="badge text-bg-primary">Nouveau</span>{% endif %}
+              <h2 class="h6 fw-semibold mb-0">{% if msg.expediteur_id == user.pk %}{{ msg.destinataire.get_full_name|default:msg.destinataire.username }}{% else %}{{ msg.expediteur.get_full_name|default:msg.expediteur.username }}{% endif %}</h2>
+              {% if not msg.lu and msg.destinataire_id == user.pk %}<span class="badge text-bg-primary">Nouveau</span>{% endif %}
             </div>
             <div class="fw-medium">{{ msg.sujet|default:"Sans sujet" }}</div>
             {% if msg.annonce %}<div class="small text-body-secondary mt-1"><i class="bi bi-house me-1"></i>{{ msg.annonce.titre }}</div>{% else %}<div class="small text-body-secondary mt-1">Annonce supprimée</div>{% endif %}
@@ -45,11 +45,11 @@
     {% else %}
     <div class="text-center p-5">
       <i class="bi bi-inbox display-4 text-body-secondary" aria-hidden="true"></i>
-      <h2 class="h5 mt-3">Votre boîte de réception est vide</h2>
-      <p class="text-body-secondary mb-0">Les demandes liées à vos annonces apparaîtront ici.</p>
+      <h2 class="h5 mt-3">{% if user.role == 'locataire' %}Aucune conversation pour le moment{% else %}Votre boîte de réception est vide{% endif %}</h2>
+      <p class="text-body-secondary mb-0">{% if user.role == 'locataire' %}Envoyez un message depuis une annonce pour commencer un échange.{% else %}Les demandes liées à vos annonces apparaîtront ici.{% endif %}</p>
     </div>
     {% endif %}
   </div>
-  <div class="mt-3"><a class="btn btn-outline-secondary rounded-pill" href="{% url 'accounts:profil_proprietaire' %}"><i class="bi bi-arrow-left me-2"></i>Retour au tableau de bord</a></div>
+  <div class="mt-3"><a class="btn btn-outline-secondary rounded-pill" href="{% if user.role == 'locataire' %}{% url 'accounts:profil_locataire' %}{% else %}{% url 'accounts:profil_proprietaire' %}{% endif %}"><i class="bi bi-arrow-left me-2"></i>Retour au tableau de bord</a></div>
 </div>
 {% endblock %}
