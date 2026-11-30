@@ -228,6 +228,33 @@ main[data-auth-theme-scope][data-bs-theme="dark"] .auth-card .btn-outline-second
   object-fit: cover;
 }
 
+.btn.house-detail-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border-radius: .75rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #2563eb;
+  border: 1px solid #2563eb;
+  text-decoration: none;
+}
+
+.btn.house-detail-link:hover,
+.btn.house-detail-link:focus-visible {
+  color: #fff;
+  background-color: #173e9d;
+  border-color: #173e9d;
+}
+
+.btn.house-detail-link:focus-visible {
+  outline: 3px solid var(--bs-emphasis-color);
+  outline-offset: 2px;
+}
+
  .lh-equal-card {
   display: flex;
   flex-direction: column;

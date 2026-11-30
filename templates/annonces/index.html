@@ -155,10 +155,9 @@
 {% if annonces_maisons %}
 <section class="py-5">
   <div class="container">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end gap-2 mb-4">
       <div>
         <h2 class="fw-bold mb-1">Maisons à louer</h2>
-        <p class="text-muted mb-0">Des résidences spacieuses et familiales sélectionnées pour vous.</p>
       </div>
       <a href="{% url 'annonces:recherche' %}?type=maison" class="btn btn-outline-primary rounded-pill">
         Voir toutes les maisons
@@ -167,7 +166,7 @@
     <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
       {% for annonce in annonces_maisons %}
       <div class="col">
-        <div class="card border-0 shadow-sm card-hover h-100">
+        <article class="card h-100 shadow-sm rounded-4 overflow-hidden card-hover">
           <div class="position-relative">
             {% if annonce.homepage_images %}
             <img
@@ -182,19 +181,25 @@
               alt="{{ annonce.titre }}"
             />
             {% endif %}
-            <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
+            {% if annonce.is_meuble %}<span class="badge bg-body text-body position-absolute top-0 start-0 m-3">Meublé</span>{% endif %}
           </div>
-          <div class="card-body">
-            <span class="badge bg-primary-subtle text-primary mb-2">Maison</span>
-            <h5 class="card-title mb-2">{{ annonce.titre }}</h5>
-            <p class="text-muted small mb-4">
-              <i class="bi bi-geo-alt"></i> {{ annonce.ville }} • {{ annonce.nombre_chambres }} ch • {{ annonce.nombre_salles_bain }} sdb
+          <div class="card-body d-flex flex-column p-3 p-lg-4">
+            <h3 class="h5 fw-semibold text-break mb-2">{{ annonce.titre }}</h3>
+            <p class="mb-3"><strong class="fs-4">{{ annonce.prix|floatformat:"0g" }} FCFA</strong> <small class="text-body-secondary">/ mois</small></p>
+            <p class="mb-1"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ annonce.ville }}</p>
+            <p class="small text-body-secondary mb-3">
+              {% if annonce.nombre_chambres is not None %}{{ annonce.nombre_chambres }} chambre{% if annonce.nombre_chambres > 1 %}s{% endif %}{% else %}Chambres non renseignées{% endif %}
+              ·
+              {% if annonce.nombre_salles_bain is not None %}{{ annonce.nombre_salles_bain }} salle{% if annonce.nombre_salles_bain > 1 %}s{% endif %} de bain{% else %}Salles de bain non renseignées{% endif %}
             </p>
-            <div class="d-grid">
-              <a href="{% url 'annonces:annonce_detail' pk=annonce.pk %}" class="btn btn-outline-primary">Voir détails</a>
-            </div>
+            <a href="{% url 'annonces:annonce_detail' pk=annonce.pk %}"
+               class="btn btn-primary house-detail-link mt-auto"
+               aria-label="Voir l’annonce {{ annonce.titre }}">
+              Voir l’annonce
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
-        </div>
+        </article>
       </div>
       {% endfor %}
     </div>

@@ -7,10 +7,6 @@
 {% block extra_css %}
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css" />
 <style>
-  .breadcrumb-item + .breadcrumb-item::before {
-    color: var(--lh-primary);
-  }
-
   .gallery-main {
     position: relative;
     border-radius: 16px;
@@ -160,19 +156,6 @@
 {% endblock %}
 
 {% block content %}
-<section class="bg-body-tertiary py-3">
-  <div class="container">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb mb-0">
-        <li class="breadcrumb-item"><a href="{% url 'annonces:index' %}">Accueil</a></li>
-        <li class="breadcrumb-item"><a href="#">{{ annonce.ville }}</a></li>
-        <li class="breadcrumb-item"><a href="#">{{ annonce.get_type_bien_display }}</a></li>
-        <li class="breadcrumb-item active" aria-current="page">{{ annonce.titre }}</li>
-      </ol>
-    </nav>
-  </div>
-</section>
-
 <section class="py-5">
   <div class="container">
     <div class="row g-4">
