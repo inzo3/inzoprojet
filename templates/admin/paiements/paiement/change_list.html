@@ -2,7 +2,7 @@
 
 {% block content %}
   {% if request.user.is_superuser %}
-    <p>Paiements simulés validés sur toute la plateforme au cours des 30 derniers jours : <strong>{{ revenus_30j|floatformat:0 }} FCFA</strong></p>
+    <p>Paiements simulés validés sur toute la plateforme au cours des 30 derniers jours : <strong>{{ revenus_30j|floatformat:"0g" }} FCFA</strong></p>
   {% endif %}
   {{ block.super }}
 {% endblock %}

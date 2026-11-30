@@ -21,7 +21,7 @@
       loading="lazy"
     />
     {% endif %}
-    <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+    <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
   </div>
   <div class="card-body">
     {% if annonce.is_meuble and annonce.type_bien != 'studio' %}

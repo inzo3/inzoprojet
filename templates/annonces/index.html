@@ -113,7 +113,7 @@
           </div>
           <h5 class="fw-semibold">Déverrouillez les contacts</h5>
           <p class="text-muted">
-            Accédez aux coordonnées et à l'adresse exacte pour seulement 1000 FCFA.
+            Accédez aux coordonnées et à l'adresse exacte pour seulement 1 000 FCFA.
           </p>
         </div>
       </div>
@@ -182,7 +182,7 @@
               alt="{{ annonce.titre }}"
             />
             {% endif %}
-            <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+            <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
           </div>
           <div class="card-body">
             <span class="badge bg-primary-subtle text-primary mb-2">Maison</span>
@@ -230,7 +230,7 @@
               alt="{{ annonce.titre }}"
             />
             {% endif %}
-            <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+            <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
           </div>
           <div class="card-body">
             <span class="badge bg-success-subtle text-success mb-2">Meublé</span>
@@ -278,7 +278,7 @@
               alt="{{ annonce.titre }}"
             />
             {% endif %}
-            <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+            <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
           </div>
           <div class="card-body">
             <span class="badge bg-warning-subtle text-warning mb-2">Studio</span>
@@ -318,7 +318,7 @@
             {% else %}
             <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" class="card-img-top property-thumb" alt="{{ annonce.titre }}" />
             {% endif %}
-            <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+            <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
           </div>
           <div class="card-body">
             <span class="badge bg-primary-subtle text-primary mb-2">Villa</span>
@@ -364,7 +364,7 @@
               alt="{{ annonce.titre }}"
             />
             {% endif %}
-            <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+            <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
           </div>
           <div class="card-body">
             <span class="badge bg-primary-subtle text-primary mb-2">Appartement</span>

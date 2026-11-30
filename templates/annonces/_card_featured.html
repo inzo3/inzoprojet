@@ -24,7 +24,7 @@
   {% endif %}
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge bg-primary-subtle text-primary">{{ annonce.prix }} FCFA / mois</span>
+      <span class="badge bg-primary-subtle text-primary">{{ annonce.prix|floatformat:"0g" }} FCFA / mois</span>
       {% if user.is_authenticated %}
         <form method="post" action="{% if annonce.is_favori %}{% url 'messagerie:retirer_favori' annonce_id=annonce.pk %}{% else %}{% url 'messagerie:ajouter_favori' annonce_id=annonce.pk %}{% endif %}">
           {% csrf_token %}

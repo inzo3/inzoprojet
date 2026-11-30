@@ -15,7 +15,7 @@
           <div class="mb-4 p-3 bg-body-tertiary rounded-3">
             <h6 class="fw-semibold mb-2">{{ annonce.titre }}</h6>
             <p class="text-muted small mb-0">
-              <i class="bi bi-geo-alt"></i> {{ annonce.ville }}, {{ annonce.quartier }} • {{ annonce.prix }} FCFA/mois
+              <i class="bi bi-geo-alt"></i> {{ annonce.ville }}, {{ annonce.quartier }} • {{ annonce.prix|floatformat:"0g" }} FCFA/mois
             </p>
           </div>
 

@@ -226,7 +226,7 @@
                     </div>
                   </div>
                 </td>
-                <td><span class="badge bg-primary-subtle text-primary pill">{{ annonce.prix }} FCFA</span></td>
+                <td><span class="badge bg-primary-subtle text-primary pill">{{ annonce.prix|floatformat:"0g" }} FCFA</span></td>
                 <td>{{ annonce.nombre_vues }}</td>
                 <td>
                   {% if annonce.statut == 'active' %}

@@ -71,7 +71,7 @@
             {% else %}
             <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" class="card-img-top property-thumb" alt="{{ annonce.titre }}" />
             {% endif %}
-            <span class="badge price-badge">{{ annonce.prix }} FCFA/mois</span>
+            <span class="badge price-badge">{{ annonce.prix|floatformat:"0g" }} FCFA/mois</span>
             {% if annonce.is_premium %}
             <span class="position-absolute top-0 end-0 m-2 badge bg-warning text-dark">Premium</span>
             {% endif %}

@@ -186,7 +186,7 @@
             <div class="text-muted small">Budget mensuel</div>
             <div class="fw-semibold">
               {% if locataire.budget_min or locataire.budget_max %}
-              {{ locataire.budget_min|default:0 }} – {{ locataire.budget_max|default:"∞" }} FCFA
+              {{ locataire.budget_min|floatformat:"0g"|default:0 }} – {{ locataire.budget_max|default:"∞"|floatformat:"0g"|default:"∞" }} FCFA
               {% else %}
               Non renseigné
               {% endif %}
@@ -242,7 +242,7 @@
                   </div>
                 </td>
                 <td>{{ favori.annonce.ville }}</td>
-                <td><span class="badge bg-primary-subtle text-primary pill">{{ favori.annonce.prix }} FCFA</span></td>
+                <td><span class="badge bg-primary-subtle text-primary pill">{{ favori.annonce.prix|floatformat:"0g" }} FCFA</span></td>
                 <td>
                   {% if favori.annonce.statut == 'active' %}
                   <span class="badge text-bg-success pill">Disponible</span>

@@ -118,6 +118,31 @@
     user-select: none;
   }
 
+  .contact-unlock {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .85rem;
+    padding: .85rem 1rem;
+    border-radius: 1rem;
+    text-align: start;
+  }
+
+  .contact-unlock .unlock-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .75rem;
+    background: rgb(255 255 255 / 16%);
+    font-size: 1.2rem;
+  }
+
+  .contact-unlock:focus-visible {
+    outline: 3px solid var(--bs-emphasis-color);
+    outline-offset: 3px;
+  }
+
   .similar-card img {
     height: 200px;
     object-fit: cover;
@@ -188,7 +213,7 @@
 
         <div class="py-4 border-bottom">
           <div class="d-flex align-items-center flex-wrap gap-4 mb-4">
-            <span class="badge text-bg-primary px-3 py-2 rounded-pill fs-5">{{ annonce.prix }} FCFA / mois</span>
+            <span class="badge text-bg-primary px-3 py-2 rounded-pill fs-5">{{ annonce.prix|floatformat:"0g" }} FCFA / mois</span>
             <div class="listing-features d-flex flex-wrap gap-3">
               <span><i class="bi bi-house-door"></i> {{ annonce.get_type_bien_display }}</span>
               <span><i class="bi bi-aspect-ratio"></i> {{ annonce.superficie }} m²</span>
@@ -255,7 +280,7 @@
                 <p class="fw-semibold mb-1">Zone approximative : {{ annonce.ville }}</p>
                 <p class="text-muted mb-3">Débloquez le contact pour consulter l’adresse détaillée.</p>
                 <a href="{% url 'paiements:paiement' annonce_id=annonce.pk %}" class="btn btn-primary rounded-pill px-4">
-                  Voir l'adresse exacte - 1000 FCFA
+                  Voir l'adresse exacte - 1 000 FCFA
                 </a>
               </div>
             </div>
@@ -279,7 +304,7 @@
                 <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Similaire" />
                 {% endif %}
                 <div class="card-body">
-                  <span class="badge text-bg-primary rounded-pill mb-2">{{ annonce_similaire.prix }} FCFA</span>
+                  <span class="badge text-bg-primary rounded-pill mb-2">{{ annonce_similaire.prix|floatformat:"0g" }} FCFA</span>
                   <h5 class="card-title">{{ annonce_similaire.titre }}</h5>
                   <p class="text-muted small">
                     <i class="bi bi-geo-alt"></i> {{ annonce_similaire.ville }} • {{ annonce_similaire.nombre_chambres }} ch • {{ annonce_similaire.nombre_salles_bain }} sdb • {{ annonce_similaire.superficie }} m²
@@ -352,8 +377,13 @@
                 {% endif %}
               </div>
               {% else %}
-              <a href="{% url 'paiements:paiement' annonce_id=annonce.pk %}" class="btn btn-primary w-100 btn-lg rounded-pill mb-3">
-                <i class="bi bi-credit-card me-2"></i> Débloquer le contact et la messagerie · 1 000 FCFA
+              <a href="{% url 'paiements:paiement' annonce_id=annonce.pk %}" class="btn btn-primary contact-unlock w-100 mb-3">
+                <span class="unlock-icon" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
+                <span>
+                  <span class="d-block fw-semibold">Contacter le propriétaire</span>
+                  <small class="d-block">1 000 FCFA pour 3 jours</small>
+                </span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
               </a>
               {% endif %}
               <div class="d-grid gap-2 mb-4">

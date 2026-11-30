@@ -1,4 +1,5 @@
 from django.contrib import admin
+from accounts.models import Proprietaire
 from .models import Annonce, ImageAnnonce, Equipement, AnnonceEquipement
 
 
@@ -18,6 +19,14 @@ class AnnonceAdmin(admin.ModelAdmin):
     list_filter = ['type_bien', 'statut', 'is_premium', 'is_meuble', 'ville']
     search_fields = ['titre', 'description', 'ville', 'quartier']
     inlines = [ImageAnnonceInline, AnnonceEquipementInline]
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == 'proprietaire':
+            # La jointure exclut les anciens profils dont le compte a disparu.
+            kwargs['queryset'] = Proprietaire.objects.select_related('user').filter(
+                user__username__isnull=False
+            )
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 
 @admin.register(Equipement)
